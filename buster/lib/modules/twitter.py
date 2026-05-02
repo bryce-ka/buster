@@ -1,4 +1,8 @@
-import twint
+try:
+    import twint
+    _twint_available = True
+except ImportError:
+    _twint_available = False
 
 def twitter_search(email):
 	
@@ -9,6 +13,8 @@ def twitter_search(email):
 	sources=[]
 
 	try:
+		if not _twint_available:
+			return sources
 		config = twint.Config()
 		config.Search = user + ' ' + domain
 		config.Store_object = True
